@@ -2,12 +2,79 @@ import type { OpenSourceWork } from "./types";
 
 /**
  * Open-source work: projects I maintain (by slug) and pull requests to other
- * people's projects. Status and dates were checked on GitHub on 2026-11-25;
+ * people's projects. Status and dates were checked on GitHub on 2026-12-16;
  * update a contribution's `status` and `date` when it is merged.
  */
 export const openSource: OpenSourceWork = {
   maintained: ["bugbout"],
   contributions: [
+    {
+      project: "Nebari",
+      repo: "nebari-dev/llm-serving-pack",
+      url: "https://github.com/nebari-dev/llm-serving-pack/pull/310",
+      title: "Keep a model Starting until its endpoint picker is ready",
+      summary:
+        "A model reported Ready as soon as its own pods were up, while its endpoint picker was still starting, so every request to it got a 500. The Go operator now keeps it at Starting, with a reason that names the picker's Deployment.",
+      status: "merged",
+      date: "Dec 2026",
+      tech: ["Go", "Kubernetes", "Envoy"],
+    },
+    {
+      project: "Nebari",
+      repo: "nebari-dev/llm-serving-pack",
+      url: "https://github.com/nebari-dev/llm-serving-pack/pull/330",
+      title: "Count tokens for every model in the usage console",
+      summary:
+        'Tokens came from the cost queries, so a model without a price showed its requests with 0 tokens. Tokens now come from the token meter, and served requests with no price show "No price" instead of $0.',
+      status: "merged",
+      date: "Dec 2026",
+      tech: ["Go", "TypeScript", "OpenMeter"],
+    },
+    {
+      project: "Nebari",
+      repo: "nebari-dev/llm-serving-pack",
+      url: "https://github.com/nebari-dev/llm-serving-pack/pull/249",
+      title: "Fail the default image check on a mapping without a repository",
+      summary:
+        "A misspelled repository key made the check skip that image and pass. A mapping without a repository now fails with its path in the error, and a test covers misspelled, missing and empty keys.",
+      status: "merged",
+      date: "Dec 2026",
+      tech: ["Go", "Helm"],
+    },
+    {
+      project: "Nebari",
+      repo: "nebari-dev/llm-serving-pack",
+      url: "https://github.com/nebari-dev/llm-serving-pack/pull/251",
+      title:
+        "Check that the operator can grant the endpoint picker's permissions",
+      summary:
+        "A Go test builds the endpoint picker's Role and checks every rule against the operator's ClusterRole in both the dev manifest and the rendered Helm chart, so a missing permission fails the test.",
+      status: "merged",
+      date: "Dec 2026",
+      tech: ["Go", "Kubernetes RBAC", "Helm"],
+    },
+    {
+      project: "Nebari",
+      repo: "nebari-dev/llm-serving-pack",
+      url: "https://github.com/nebari-dev/llm-serving-pack/pull/331",
+      title: "Run the dev tooling on macOS",
+      summary:
+        "Local builds on a Mac stopped twice: Docker's legacy builder dropped the operator's Go files, and a script used a command that macOS's bash 3.2 lacks. The builds now require BuildKit, and the scripts and their tests run on bash 3.2.",
+      status: "merged",
+      date: "Dec 2026",
+      tech: ["Bash", "Docker", "Make"],
+    },
+    {
+      project: "Nebari",
+      repo: "nebari-dev/nebari-infrastructure-core",
+      url: "https://github.com/nebari-dev/nebari-infrastructure-core/pull/775",
+      title: "Keep the Argo CD sign-in secret stable across deploys",
+      summary:
+        "Each deploy generated a new OIDC client secret, so after a Helm upgrade Argo CD and Keycloak disagreed and single sign-on failed. Deploys now reuse the stored secret and save any new one before installing.",
+      status: "merged",
+      date: "Nov 2026",
+      tech: ["Go", "Argo CD", "Keycloak"],
+    },
     {
       project: "Nebari",
       repo: "nebari-dev/llm-serving-pack",
@@ -45,9 +112,9 @@ export const openSource: OpenSourceWork = {
       project: "DNAForge",
       repo: "humic-labs/dnaforge-app",
       url: "https://github.com/humic-labs/dnaforge-app/pull/52",
-      title: "Keep FASTA identifiers intact with tab-separated headers",
+      title: "Test tab-separated FASTA headers and the strict parsing mode",
       summary:
-        "A header with a tab after the identifier imported a corrupted identifier into plasmid and multi-FASTA imports. The parser now splits at the first whitespace character, with 40 tests covering tabs, line endings, a byte-order mark and Unicode descriptions.",
+        "Tests that put headers with a tab or mixed whitespace after the identifier through the single and multi-FASTA parsers, with a byte-order mark and CRLF or bare CR line endings, and cover the parser's strict complete mode. The parser file reaches 100% coverage.",
       status: "open",
       date: "Nov 2026",
       tech: ["TypeScript", "Vitest", "FASTA"],
@@ -59,21 +126,10 @@ export const openSource: OpenSourceWork = {
       url: "https://github.com/ShishirPatil/gorilla/pull/1365",
       title: "Fix a BFCL CLI crash on a missing audio dependency",
       summary:
-        "Even `bfcl --help` failed unless an unrelated audio package was installed. The Qwen Agent import now waits until a Qwen handler starts, with a regression test.",
+        "Even bfcl --help failed unless an unrelated audio package was installed. The Qwen Agent import now waits until a Qwen handler starts, with a regression test.",
       status: "open",
       date: "Sep 2026",
       tech: ["Python", "LLM evaluation"],
-    },
-    {
-      project: "Nebari",
-      repo: "nebari-dev/nebi",
-      url: "https://github.com/nebari-dev/nebi/pull/567",
-      title: "Digest-pinned OCI imports",
-      summary:
-        "The CLI and API can import environments by sha256 digest and record the resolved digest, so a moved tag can't change what gets installed.",
-      status: "open",
-      date: "Sep 2026",
-      tech: ["Go", "OCI registries"],
     },
     {
       project: "Nebari",
