@@ -57,7 +57,9 @@ describe("local content", () => {
     expect(tcs?.role).toBe("Machine Learning Intern");
     expect(content.profile.location).toBe("San Francisco, CA");
     expect(content.profile.aboutHeadline).toBe("AIML / Software Engineer");
-    expect(content.profile.pageTitle).toBe("Keerthirajan · AI, end to end");
+    expect(content.profile.pageTitle).toBe(
+      "Keerthirajan Senthilkumar · AI, end to end",
+    );
     // The hero's location fact is the profile's location, not a copy.
     expect(content.profile.hero.facts.map((f) => f.text)).toContain(
       content.profile.location,

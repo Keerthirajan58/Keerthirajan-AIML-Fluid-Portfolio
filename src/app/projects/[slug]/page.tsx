@@ -17,12 +17,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const content = await loadContent();
   const p = getProjectBySlug((await params).slug, content.projects);
   if (!p) return {};
+  const route = `/projects/${p.slug}`;
   return {
     title: p.title,
     description: p.description,
+    alternates: { canonical: route },
     openGraph: {
       title: p.title,
       description: p.description,
+      url: route,
       ...(shareImage(p) ? { images: [shareImage(p)!] } : {}),
     },
   };

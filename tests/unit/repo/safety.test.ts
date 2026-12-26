@@ -110,13 +110,20 @@ describe("markup", () => {
     }
   });
 
-  it("injects HTML only for the theme script, and never evaluates strings", () => {
+  it("injects HTML only for the theme script and escaped structured data, and never evaluates strings", () => {
     const injected = source.filter((f) =>
       read(f).includes("dangerouslySetInnerHTML"),
     );
-    expect(injected).toEqual(["src/app/layout.tsx"]);
+    expect(injected).toEqual([
+      "src/app/layout.tsx",
+      "src/components/ui/StructuredData.tsx",
+    ]);
     expect(read("src/app/layout.tsx")).toMatch(
       /dangerouslySetInnerHTML=\{\{ __html: themeScript \}\}/,
+    );
+    // Structured data goes through the serializer that escapes "<".
+    expect(read("src/components/ui/StructuredData.tsx")).toMatch(
+      /dangerouslySetInnerHTML=\{\{ __html: toJsonLd\(data\) \}\}/,
     );
     for (const file of source)
       expect(read(file), file).not.toMatch(/\beval\(|new Function\(/);

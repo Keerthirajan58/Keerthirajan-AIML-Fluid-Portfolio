@@ -31,9 +31,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: profile.pageTitle,
-    template: `%s · ${profile.name.split(" ")[0]}`,
+    template: `%s · ${profile.name}`,
   },
   description: profile.tagline,
+  alternates: { canonical: "/" },
   keywords: [profile.name, ...profile.roles, "Portfolio"],
   authors: [
     {
@@ -46,6 +47,7 @@ export const metadata: Metadata = {
     description: profile.tagline,
     siteName: profile.name,
     type: "website",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",

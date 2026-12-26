@@ -54,6 +54,21 @@ describe("home page", () => {
       .filter((id) => homeSections.some((s) => s.id === id));
     expect(ids).toEqual(homeSections.map((s) => s.id));
   });
+
+  it("tells search engines who the site is about", async () => {
+    const { container } = render(await Home());
+    const block = container.querySelector(
+      'script[type="application/ld+json"]',
+    )!;
+    const graph = JSON.parse(block.textContent!)["@graph"];
+    expect(graph[1]).toMatchObject({
+      "@type": "Person",
+      name: "Keerthirajan Senthilkumar",
+      jobTitle: "AI Engineer",
+      worksFor: { name: "EventDone LLC" },
+      sameAs: localContent.contact.socials.map((s) => s.href),
+    });
+  });
 });
 
 describe("case-study route", () => {
@@ -69,9 +84,11 @@ describe("case-study route", () => {
       title: "PitchPulse",
       description: localContent.projects.find((p) => p.slug === "pitchpulse")!
         .description,
+      alternates: { canonical: "/projects/pitchpulse" },
       openGraph: {
         title: "PitchPulse",
         description: expect.any(String),
+        url: "/projects/pitchpulse",
         images: [
           {
             url: "/images/projects/pitchpulse/cover.jpg",
@@ -113,13 +130,16 @@ describe("case-study route", () => {
 describe("root layout", () => {
   it("sets the title, description and share cards", () => {
     expect(metadata.title).toEqual({
-      default: "Keerthirajan · AI, end to end",
-      template: "%s · Keerthirajan",
+      default: "Keerthirajan Senthilkumar · AI, end to end",
+      template: "%s · Keerthirajan Senthilkumar",
     });
+    // The home page names its own address, so copies elsewhere defer to it.
+    expect(metadata.alternates).toEqual({ canonical: "/" });
     expect(metadata.description).toBe(localContent.profile.tagline);
     expect(metadata.openGraph).toMatchObject({
       title: localContent.profile.pageTitle,
       siteName: localContent.profile.name,
+      url: "/",
     });
     expect(metadata.authors).toEqual([
       {

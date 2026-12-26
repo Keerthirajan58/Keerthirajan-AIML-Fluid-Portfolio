@@ -338,7 +338,7 @@ test("buttons get the glass lens only on hover, and it glides between them", asy
 }) => {
   test.skip(isMobile, "hover is a fine-pointer interaction");
   await page.goto("/");
-  await expect(page).toHaveTitle("Keerthirajan · AI, end to end");
+  await expect(page).toHaveTitle("Keerthirajan Senthilkumar · AI, end to end");
   const lens = page.locator(".hero-inner > .hover-lens");
   await expect(lens).not.toHaveAttribute("data-on");
   await expect(lens).toHaveCSS("opacity", "0");

@@ -6,7 +6,7 @@ export const profile: Profile = {
   name: "Keerthirajan Senthilkumar",
   photo: "/images/profile.jpg",
   location,
-  pageTitle: "Keerthirajan · AI, end to end",
+  pageTitle: "Keerthirajan Senthilkumar · AI, end to end",
   tagline:
     "Keerthirajan Senthilkumar builds AI end to end: fine-tuning and evaluating models, and the agents, retrieval and full-stack products around them.",
   heroEyebrow: "AIML & Software Engineering Graduate",
