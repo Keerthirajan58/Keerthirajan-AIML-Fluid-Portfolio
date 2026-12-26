@@ -135,6 +135,7 @@ describe("root layout", () => {
     });
     // The home page names its own address, so copies elsewhere defer to it.
     expect(metadata.alternates).toEqual({ canonical: "/" });
+    expect(metadata.verification?.google).toHaveLength(2);
     expect(metadata.description).toBe(localContent.profile.tagline);
     expect(metadata.openGraph).toMatchObject({
       title: localContent.profile.pageTitle,

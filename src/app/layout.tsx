@@ -35,6 +35,13 @@ export const metadata: Metadata = {
   },
   description: profile.tagline,
   alternates: { canonical: "/" },
+  // Google Search Console ownership, one tag per Google account.
+  verification: {
+    google: [
+      "Hh-plPoBcSTGYiWMsUjl4cxMW4vMS3oIVIU86XJBRAE",
+      "EsfCx0E3u6xFmCwI6xnJVIsBR89D8wfap7OOGDT3k8M",
+    ],
+  },
   keywords: [profile.name, ...profile.roles, "Portfolio"],
   authors: [
     {
